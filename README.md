@@ -20,6 +20,12 @@ A hands-on **mainframe change and release management lab**. A COBOL batch progra
 
 > *Maple is a fictional bank. No real bank systems, data or procedures are used.*
 
+## Prerequisites
+
+- **IBM Z Xplore Concepts badge (required).** Earn the IBM Z Xplore Fundamentals and Concepts badges before working on this lab. It uses real z/OS through IBM Z Xplore, and IBM Z Xplore's Terms of Use apply. Sign up free at https://www.ibm.com/z/resources/zxplore.
+
+> This is an independent learning project. It is not affiliated with or endorsed by IBM.
+
 ## 📑 Contents
 - [The scenario](#-the-scenario)
 - [Release flow](#-release-flow)
