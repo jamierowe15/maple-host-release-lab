@@ -123,7 +123,7 @@ scripts/local-build.sh v1.1 PRODDATA
 
 **What the production defect actually looked like:** with this system's COBOL settings, v1.0 did **not** abend. It accepted a blank balance as 0.00 for account 1000100010 and ended **RC 4**, with totals that still balanced ([screenshot](evidence/D5-v10-wrong-balance.png)). v1.1 rejects the record as `BALANCE NOT NUMERIC`.
 
-**Detection lesson:** the [Ops Automation Lab](https://github.com/jamierowe15/maple-ops-automation-lab)'s message monitor classed the run as RC 4 / NOTIFY. Only the PAT comparison against a signed-off baseline exposed the data defect.
+**Detection lesson:** the [Ops Automation Lab](https://github.com/jamierowe15/zos-ops-automation-lab)'s message monitor classed the run as RC 4 / NOTIFY. Only the PAT comparison against a signed-off baseline exposed the data defect.
 
 **IBM Z Xplore:** VSC1 complete; Fundamentals badge in progress.
 
@@ -133,7 +133,7 @@ scripts/local-build.sh v1.1 PRODDATA
 
 | Lab | Focus |
 |---|---|
-| [Maple Ops Automation Lab](https://github.com/jamierowe15/maple-ops-automation-lab) | REXX message monitor, auto-recovery and DR runbook on z/OS; detects this lab's production run |
+| [Maple Ops Automation Lab](https://github.com/jamierowe15/zos-ops-automation-lab) | REXX message monitor, auto-recovery and DR runbook on z/OS; detects this lab's production run |
 | [Fort Charles PAM Lab](https://github.com/jamierowe15/fort-charles-pam-lab) | PowerShell privileged access management lab modelled on CyberArk PAS |
 
 ---
