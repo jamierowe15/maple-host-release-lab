@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 <div align="center">
 
 # 🍁 Maple Host Release Lab
@@ -20,7 +22,7 @@ A hands-on **mainframe change and release management lab**. A COBOL batch progra
 
 > *Maple is a fictional bank. No real bank systems, data or procedures are used.*
 
-## Prerequisites
+## ✅ Prerequisites
 
 - **IBM Z Xplore Concepts badge (required).** Earn the IBM Z Xplore Fundamentals and Concepts badges before working on this lab. It uses real z/OS through IBM Z Xplore, and IBM Z Xplore's Terms of Use apply. Sign up free at https://www.ibm.com/z/resources/zxplore.
 
@@ -145,3 +147,20 @@ scripts/local-build.sh v1.1 PRODDATA
 *Maple is fictional. CA 7, CA 11, Endevor, IMS and ServiceNow are trademarks of their owners; licensed products are modelled where noted.*
 
 </div>
+
+<!-- polish:roadmap -->
+## 🗺️ Roadmap
+
+- [ ] Scheduled runs on z/OS with result history
+- [ ] More automated recovery rules
+- [ ] Dashboard for job and message trends
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Jamie Rowe
+
+<!-- polish:footer:start -->
+---
+
+<p align="center">Built by <a href="https://github.com/jamierowe15">Jamie Rowe</a> · <a href="https://github.com/jamierowe15?tab=repositories">More projects</a> · <a href="#readme-top">Back to top ↑</a></p>
+<!-- polish:footer:end -->
