@@ -21,13 +21,13 @@
   <a href="https://github.com/jamierowe15/maple-host-release-lab/actions/workflows/cobol-build.yml"><img alt="cobol-build status" src="https://github.com/jamierowe15/maple-host-release-lab/actions/workflows/cobol-build.yml/badge.svg?branch=main"></a>
 </p>
 
-## <a href="docs/tour/night.md"><img src="docs/images/ui/head-story.svg" width="38" align="center" alt=""></a> This report is wrong
+## <a href="docs/tour/night.md"><img src="docs/images/ui/head-story.svg" width="38" align="center" alt=""></a> Can you spot the mistake?
 
-It comes from a real mainframe, on its first night with real data. The job ended normally, and the totals add up.
+This is a real report from IBM's learning mainframe. The job ended normally, and the totals add up. **But one account should not be on it**, and that is the whole story of this lab.
 
 <a href="docs/tour/night.md"><img src="docs/images/report.svg" width="100%" alt="The report from the first production night. Ten records read, nine accepted, one rejected, total balance 639,353.84."></a>
 
-**Can you find the mistake before the bank opens?**
+**Can you find it before the bank opens?**
 
 <p align="center">
   <a href="docs/tour/build.md"><img alt="Live the night" src="docs/images/ui/button-night.svg" height="52"></a>
