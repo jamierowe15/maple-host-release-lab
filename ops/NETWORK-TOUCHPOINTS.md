@@ -12,7 +12,7 @@ A change coordinator doesn't configure the network, but deployments fail on netw
 
 **Pre-deployment check:** for any change that adds a new feed or partner, confirm the firewall rule, certificate and transfer job definition are **in the same change or a linked change**, and test connectivity (`Test-NetConnection host -Port n`) before the window.
 
-## Lab observations (Day 1)
+## Your own observations (Day 1 of the guide)
 
 | Item | Value |
 |---|---|

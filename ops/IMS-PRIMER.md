@@ -12,7 +12,7 @@
 
 **Why it matters for change coordination:** an IMS release often includes the program, a PSB/DBD change with ACBGEN, and sometimes an online change (OLC) to apply it without bringing IMS down. All of these have to be sequenced in the implementation plan.
 
-## Interview questions to answer in your own words
+## Questions to think about
 
 1. How is a hierarchical database different from Db2?
 2. If MPINTCLC were an IMS BMP, how would restart work differently from the CA 11 step restart in this lab?

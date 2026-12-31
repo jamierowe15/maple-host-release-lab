@@ -1,6 +1,6 @@
 # Git step by step: publishing the lab by hand
 
-`PUBLISH-TO-GITHUB.cmd` runs all of this for you. This file walks through the same steps one command at a time, with what each one does, so you can do it yourself and explain it in an interview.
+`PUBLISH-TO-GITHUB.cmd` runs all of this for you. This file walks through the same steps one command at a time, with what each one does, so you can do it yourself.
 
 Run the commands in **PowerShell** (Start → type `PowerShell`). Type each one, press Enter, and read the output before you go to the next.
 
@@ -46,7 +46,7 @@ If you've already published with the one-click file, practise on a **copy**, so 
 
 **B1. Make a practice copy and go into it.**
 ```powershell
-cd $HOME\Downloads            # wherever you unzipped the kit
+cd $HOME\Downloads            # wherever you keep the lab
 Copy-Item -Recurse maple-host-release-lab maple-lab-practice
 cd maple-lab-practice
 Remove-Item -Recurse -Force .git -ErrorAction SilentlyContinue
@@ -118,7 +118,7 @@ git add evidence controls change scheduling
 git commit -m "Day 2: PAT pass in QA, Db2 reconciliation evidence"
 git push
 ```
-Write messages that say *what* happened. A recruiter reading your history should be able to follow the lab day by day.
+Write messages that say *what* happened. Anyone reading your history should be able to follow the lab day by day.
 
 **Tag the releases.** This is the Git version of a release label in Endevor.
 ```powershell

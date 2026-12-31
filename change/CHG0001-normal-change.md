@@ -1,5 +1,7 @@
 # CHG0001: Normal change: deploy MPINTCLC v1.0 (new nightly interest accrual batch)
 
+> Written in full, not entered in ServiceNow yet. The technical steps ran on the mainframe on 23 November 2026.
+
 Real ServiceNow number: `CHG________`  ·  Lab dates: ________
 
 | Field | Value |
@@ -22,7 +24,7 @@ Real ServiceNow number: `CHG________`  ·  Lab dates: ________
 5. 01:20 Verification run: MPSTREAM with ENV=PROD DATA=TEST, then MPPATCMP with EXPECT=V10TEST. RC 0 required.
 6. 01:40 Release the stream (CA 7: `RELEASE`, and confirm the job definition points at the PROD JCL member). Post a completion note.
 
-**Test plan / PAT evidence:** QA PAT pass on Day 2 (MPPATCMP RC 0 against baseline V10TEST), Db2 reconciliation 8 / 639,353.84 / 65.54, and the CI build passing on GitHub. Attached.
+**Test plan / PAT evidence:** QA PAT pass on Day 2 (MPPATCMP RC 0 against baseline V10TEST), Db2 reconciliation 8 / 639,353.84 / 65.54 (Db2 Community Edition on GitHub), and the CI build passing on GitHub. Attached.
 
 **Backout plan:** Submit MPBACKOT with TO=PROD to restore `MPL.BKUPPROD.*` (taken in step 3), rerun the verification, and notify the business that the report is delayed. Decision point: if step 5 isn't RC 0 by 02:30, back out.
 
@@ -30,6 +32,11 @@ Real ServiceNow number: `CHG________`  ·  Lab dates: ________
 
 ## Implementation log (copy into work notes with real times)
 
+The run of 23 November 2026, at a time that suited the lab and not in the planned window:
+
 | Time | Step | Result |
 |---|---|---|
-| | | |
+| 21:38:31 | QA test against V10TEST | CC 0000 ([JOB06292](../evidence/auto-run/MPPATCMP-JOB06292.txt)) |
+| 21:38:37 | Promote QA to PROD | CC 0000 ([JOB06293](../evidence/auto-run/MPPROMOT-JOB06293.txt)) |
+| 21:38:47 | Verification run in PROD | CC 0004 ([JOB06294](../evidence/auto-run/MPSTREAM-JOB06294.txt)) |
+| 21:38:52 | Verification test against V10TEST | CC 0000 ([JOB06295](../evidence/auto-run/MPPATCMP-JOB06295.txt)) |

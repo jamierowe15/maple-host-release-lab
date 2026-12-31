@@ -1,166 +1,149 @@
-<a id="readme-top"></a>
+<a href="docs/tour/build.md"><img src="docs/images/banner.svg" alt="Maple Host Release Lab. One mainframe release, from build to backout. The job said OK. Was it?" width="100%"></a>
 
-<div align="center">
+<p align="center">
+  <a href="docs/tour/build.md"><img alt="Live the night" src="docs/images/ui/button-night.svg" height="52"></a>
+  <a href="evidence/auto-run/AUTO-RUN-SUMMARY.md"><img alt="Read the real logs" src="docs/images/ui/button-logs.svg" height="52"></a>
+  <a href="https://github.com/jamierowe15/maple-host-release-lab/actions/workflows/release-night.yml"><img alt="See it run" src="docs/images/ui/button-run.svg" height="52"></a>
+</p>
 
-# 🍁 Maple Host Release Lab
+<p align="center">
+  <a href="docs/built-with/zos.md"><img alt="IBM z/OS" src="docs/images/ui/pill-zos.svg" height="34"></a>
+  <a href="docs/built-with/cobol.md"><img alt="COBOL" src="docs/images/ui/pill-cobol.svg" height="34"></a>
+  <a href="docs/built-with/jcl.md"><img alt="JCL" src="docs/images/ui/pill-jcl.svg" height="34"></a>
+  <a href="docs/built-with/db2.md"><img alt="Db2" src="docs/images/ui/pill-db2.svg" height="34"></a>
+  <a href="docs/built-with/servicenow.md"><img alt="ServiceNow" src="docs/images/ui/pill-servicenow.svg" height="34"></a>
+  <a href="docs/built-with/schedule.md"><img alt="CA 7 and CA 11" src="docs/images/ui/pill-schedule.svg" height="34"></a>
+  <a href="LICENSE"><img alt="MIT license" src="docs/images/ui/pill-license.svg" height="34"></a>
+</p>
 
-**Mainframe change and release management on real IBM z/OS: COBOL, JCL, PAT testing, Db2 reconciliation and ServiceNow change control**
+<p align="center">
+  <a href="https://github.com/jamierowe15/maple-host-release-lab/actions/workflows/release-night.yml"><img alt="Release night status" src="https://github.com/jamierowe15/maple-host-release-lab/actions/workflows/release-night.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/jamierowe15/maple-host-release-lab/actions/workflows/cobol-build.yml"><img alt="cobol-build status" src="https://github.com/jamierowe15/maple-host-release-lab/actions/workflows/cobol-build.yml/badge.svg?branch=main"></a>
+</p>
 
-[![cobol-build](https://github.com/jamierowe15/maple-host-release-lab/actions/workflows/cobol-build.yml/badge.svg)](https://github.com/jamierowe15/maple-host-release-lab/actions/workflows/cobol-build.yml)
-[![Platform](docs/badges/platform.svg)](#-results)
-[![Stack](docs/badges/stack.svg)](#-repository-layout)
-[![ITSM](docs/badges/itsm.svg)](change/)
-[![License](docs/badges/license.svg)](LICENSE)
+## <a href="docs/tour/night.md"><img src="docs/images/ui/head-story.svg" width="38" align="center" alt=""></a> This report is wrong
 
-### [📘 Lab guide](LAB-GUIDE.md) · [🧾 Run evidence](evidence/auto-run/AUTO-RUN-SUMMARY.md) · [🔐 SOX control matrix](controls/SOX-CONTROL-MATRIX.md) · [📝 PIR](change/PIR-CHG0002.md)
+It comes from a real mainframe, on its first night with real data. The job ended normally, and the totals add up.
 
-</div>
+<a href="docs/tour/night.md"><img src="docs/images/report.svg" width="100%" alt="The report from the first production night. Ten records read, nine accepted, one rejected, total balance 639,353.84."></a>
 
----
+**Can you find the mistake before the bank opens?**
 
-A hands-on **mainframe change and release management lab**. A COBOL batch program goes from build through PAT testing, change approval, an overnight production deployment, a production defect, an emergency fix, a step restart and a post-implementation review. The mainframe work runs on real IBM z/OS through **IBM Z Xplore**, and the change management runs in a **ServiceNow** developer instance.
+<p align="center">
+  <a href="docs/tour/build.md"><img alt="Live the night" src="docs/images/ui/button-night.svg" height="52"></a>
+</p>
 
-> *Maple is a fictional bank. No real bank systems, data or procedures are used.*
+**Maple Host Release** follows one COBOL program through everything a bank would put it through: built, tested, approved, released at night, found to be wrong, fixed as an emergency, and backed out to prove it can be. The jobs ran on real IBM z/OS, and the whole night is played again on GitHub on every push.
 
-## ✅ Prerequisites
+*Maple is a made-up bank. No real accounts or bank systems are involved.*
 
-- **IBM Z Xplore Concepts badge (required).** Earn the IBM Z Xplore Fundamentals and Concepts badges before working on this lab. It uses real z/OS through IBM Z Xplore, and IBM Z Xplore's Terms of Use apply. Sign up free at https://www.ibm.com/z/resources/zxplore.
+## <a href="docs/tour/build.md"><img src="docs/images/ui/head-inside.svg" width="38" align="center" alt=""></a> Look inside
 
-> This is an independent learning project. It is not affiliated with or endorsed by IBM.
+<table>
+<tr>
+<td width="25%" align="center" valign="top"><a href="docs/tour/build.md"><img src="docs/images/ui/tile-build.svg" width="160" alt="Build it"></a><br>Once, and never again</td>
+<td width="25%" align="center" valign="top"><a href="docs/tour/test.md"><img src="docs/images/ui/tile-test.svg" width="160" alt="Test it"></a><br>It passes. Is that enough?</td>
+<td width="25%" align="center" valign="top"><a href="docs/tour/approve.md"><img src="docs/images/ui/tile-approve.svg" width="160" alt="Ask first"></a><br>When do you give up and go back?</td>
+<td width="25%" align="center" valign="top"><a href="docs/tour/release.md"><img src="docs/images/ui/tile-release.svg" width="160" alt="Release it"></a><br>At one in the morning</td>
+</tr>
+<tr>
+<td width="25%" align="center" valign="top"><a href="docs/tour/night.md"><img src="docs/images/ui/tile-night.svg" width="160" alt="The bad night"></a><br>Nothing failed. It was still wrong</td>
+<td width="25%" align="center" valign="top"><a href="docs/tour/fix.md"><img src="docs/images/ui/tile-fix.svg" width="160" alt="Fix it fast"></a><br>One question nobody had asked</td>
+<td width="25%" align="center" valign="top"><a href="docs/tour/undo.md"><img src="docs/images/ui/tile-undo.svg" width="160" alt="Undo it"></a><br>On purpose, on a good day</td>
+<td width="25%" align="center" valign="top"><a href="docs/tour/prove.md"><img src="docs/images/ui/tile-prove.svg" width="160" alt="Prove it"></a><br>What would you show an auditor?</td>
+</tr>
+</table>
 
-## 📑 Contents
-- [The scenario](#-the-scenario)
-- [Release flow](#-release-flow)
-- [Skills demonstrated](#-skills-demonstrated)
-- [Repository layout](#-repository-layout)
-- [Build gate](#-build-gate)
-- [Results](#-results)
-- [Related labs](#-related-labs)
+## <a href="docs/tour/night.md"><img src="docs/images/ui/head-twist.svg" width="38" align="center" alt=""></a> Forty billion dollars
 
-## 🎬 The scenario
+The same program was given the same bad record on two machines.
 
-The HOST delivery team is releasing **MPINTCLC**, a nightly COBOL batch that calculates daily interest by account, writes a report and a reject file, and produces control totals.
+| | Total balance | Did it stop? |
+|---|--:|---|
+| The right answer | 639,353.84 | |
+| IBM z/OS | 639,353.84, with one account wrongly at zero | No |
+| Linux | **40,737,734,869.84** | No |
 
-1. **v1.0** is built in DEV, PAT-tested in QA against a signed-off baseline, approved through CAB (**CHG0001**) and deployed in a Saturday 01:00 window.
-2. On its first production run, a record with a blank balance triggers a production defect (the scenario is designed around an **S0C7 abend**; see [Results](#-results) for what actually happened on Z Xplore).
-3. The issue goes through an incident (**INC0001**), root cause in a hex dump, an **emergency change** (**CHG0002**, v1.1), an emergency PAT, promotion, a **restart from the failed step** and a PIR.
+One hides the mistake, the other makes it enormous, and both report the same return code. [See what gives it away](docs/tour/night.md)
 
-## 🔄 Release flow
+## <a href="https://github.com/jamierowe15/maple-host-release-lab/actions/workflows/release-night.yml"><img src="docs/images/ui/head-try.svg" width="38" align="center" alt=""></a> Try it
+
+<p align="center">
+  <a href="docs/tour/build.md"><img alt="Live the night" src="docs/images/ui/try-night.svg" width="49%"></a>
+  <a href="evidence/auto-run/AUTO-RUN-SUMMARY.md"><img alt="Read the real logs" src="docs/images/ui/try-logs.svg" width="49%"></a>
+  <a href="https://github.com/jamierowe15/maple-host-release-lab/actions/workflows/release-night.yml"><img alt="See it run on GitHub" src="docs/images/ui/try-runs.svg" width="49%"></a>
+  <a href="controls/SOX-CONTROL-MATRIX.md"><img alt="Be the auditor" src="docs/images/ui/try-audit.svg" width="49%"></a>
+  <a href="scheduling/CA11-RESTART-RUNBOOK.md"><img alt="Restart a failed job" src="docs/images/ui/try-restart.svg" width="49%"></a>
+  <a href="LAB-GUIDE.md"><img alt="Do it yourself" src="docs/images/ui/try-guide.svg" width="49%"></a>
+</p>
+
+## <a href="docs/tour/release.md"><img src="docs/images/ui/head-fits.svg" width="38" align="center" alt=""></a> How it fits together
 
 ```mermaid
 flowchart LR
-    A[Build v1.0<br/>MPCOMPL] --> B[PAT in QA<br/>MPPATCMP]
-    B --> C[CAB approval<br/>CHG0001]
-    C --> D[Promote to PROD<br/>MPPROMOT<br/>Sat 01:00]
-    D --> E{Production run<br/>MPSTREAM}
-    E -- defect --> F[INC0001<br/>hex dump RCA]
-    F --> G[Emergency change<br/>CHG0002 v1.1]
-    G --> H[Emergency PAT]
-    H --> I[Promote and restart<br/>MPRESTRT]
-    I --> J[PIR]
-    D -. backout drill .-> K[MPBACKOT]
+  A["Build v1.0"] --> B["Test"] --> D["Release"] --> E{"First night"}
+  E -->|9 accepted, not 8| F["Incident"] --> G["Fix v1.1"] --> H["Test again"] --> I["Release<br/>and rerun"] --> K["Review"]
+  I -.-> U["Back out,<br/>on purpose"]
+  classDef a fill:#9cc9f5,stroke:#3f7dc2,color:#0c2f5c
+  classDef b fill:#c0b8f4,stroke:#7066c6,color:#281e66
+  classDef c fill:#9ddcbd,stroke:#3f9c74,color:#0b412b
+  classDef d fill:#f8b0a0,stroke:#cd6650,color:#5b1c10
+  classDef e fill:#fac39b,stroke:#d57b46,color:#592709
+  class A,G a
+  class B,H,D,I c
+  class E e
+  class F d
+  class K,U b
 ```
 
-## 🧩 Skills demonstrated
+## <a href="controls/EVIDENCE-LOG.md"><img src="docs/images/ui/head-honest.svg" width="38" align="center" alt=""></a> What is real, and what is not
 
-| Area | Where in the lab | Level |
-|---|---|---|
-| PAT environment testing | `MPPATCMP` (SuperC against signed-off baselines in QA), CI regression suite | **Hands-on** |
-| Change creation and coordination | CHG0001 Normal + CHG0002 Emergency in ServiceNow, CAB/ECAB approvals | **Hands-on** |
-| Deployment and release management | `MPPROMOT` DEV → QA → PROD, backup before every move, `MPBACKOT` backout drill | **Hands-on** |
-| SOX audit controls and change procedures | [`controls/SOX-CONTROL-MATRIX.md`](controls/SOX-CONTROL-MATRIX.md), segregation of duties, evidence log | **Hands-on** |
-| Overnight/weekend deployment support | Deployment run in a scheduled Sat 01:00–03:00 window | **Hands-on** (simulated window) |
-| JCL | 8 jobs: allocation, data load, compile, batch stream with IF/THEN, PAT compare, promote, backout, restart | **Hands-on** |
-| COBOL | [`src/cobol/MPINTCLC.cbl`](src/cobol/MPINTCLC.cbl): validation, packed-decimal maths, control totals, return codes | **Hands-on** |
-| ISPF | 3.4 data set lists, column-limited FIND, editing source, HEX browse for root cause | **Hands-on** |
-| Db2 | Control-total reconciliation SQL ([`db2/`](db2/)) | **Hands-on** |
-| ServiceNow | Change, incident, CMDB CI, approvals | **Hands-on** |
-| CA 7 | Job network model + a working predecessor/successor trigger through the internal reader | **Modeled** (CA 7 is licensed) |
-| CA 11 | Restart runbook + practised `RESTART=` step restart with cleanup rules | **Modeled** (CA 11 is licensed) |
-| Endevor | Stage/promotion model mapped to libraries, IEBCOPY moves, approvals and tags | **Modeled** (Endevor is licensed) |
-| IMS | [`ops/IMS-PRIMER.md`](ops/IMS-PRIMER.md) | Concept |
-| Network technology | Port testing, Wireshark TLS capture, delivery network touchpoints | **Hands-on** |
-| Mainframe + Tandem workload | [`ops/TANDEM-PRIMER.md`](ops/TANDEM-PRIMER.md) | Concept |
-| Communicate, escalate, resolve | Incident stakeholder update, timeline, PIR actions | **Hands-on** |
+| | |
+|---|---|
+| **Ran on a real mainframe** | Compiling, the nightly job, the tests, three moves to QA and two to production, the backout ([20 logs](evidence/auto-run/AUTO-RUN-SUMMARY.md)) |
+| **Runs on GitHub, every push** | The same night with GnuCOBOL, the restart from the third step, the totals on real Db2 ([latest runs](https://github.com/jamierowe15/maple-host-release-lab/actions/workflows/release-night.yml)) |
+| **Written, not entered yet** | The ServiceNow changes and incident ([records](change)) |
+| **Described only** | CA 7, CA 11 and Endevor, which need a licence. Short notes on [IMS](ops/IMS-PRIMER.md), [NonStop](ops/TANDEM-PRIMER.md) and [networks](ops/NETWORK-TOUCHPOINTS.md) |
 
-## 📂 Repository layout
+The night was planned as a crash, the well-known S0C7. On this mainframe it did not crash, and what happened instead is the better story.
 
-```
-src/cobol/      MPINTCLC.cbl (v1.1; CHG0002 lines tagged in columns 73-80)
-src/jcl/        MPALLOC MPLOAD MPCOMPL MPSTREAM MPRESTRT MPPATCMP MPPROMOT MPBACKOT
-data/           test + production input, signed-off expected results
-db2/            reconciliation table, rows and queries
-scheduling/     CA 7 job network, CA 11 restart runbook
-endevor/        promotion model
-change/         ServiceNow setup, CHG0001, INC0001, CHG0002, PIR
-controls/       SOX control matrix, evidence log
-ops/            network touchpoints, IMS and Tandem primers
-scripts/        local GnuCOBOL build + regression, data-load JCL generator
-evidence/       job logs from the real runs, screenshots
-PUBLISH-TO-GITHUB.cmd   one-click publish (double-click on Windows)
-GIT-STEP-BY-STEP.md     the same process by hand, plus the daily lab Git workflow
-```
+## <a href="scripts/release-night.sh"><img src="docs/images/ui/head-run.svg" width="38" align="center" alt=""></a> Run it yourself
 
-Start with **[LAB-GUIDE.md](LAB-GUIDE.md)**.
-
-## ✅ Build gate
-
-Every push compiles the program with **GnuCOBOL** and checks it against the signed-off expected results ([`.github/workflows/cobol-build.yml`](.github/workflows/cobol-build.yml)). Run it locally in WSL or Linux:
+The whole night, on Ubuntu or in WSL:
 
 ```bash
-scripts/local-build.sh v1.1 PRODDATA
+sudo apt-get install gnucobol4
+bash scripts/release-night.sh
 ```
 
-## 📊 Results
+It takes a few seconds and checks 15 things. For the mainframe version, follow the [five-day guide](LAB-GUIDE.md).
 
-*Run on IBM Z Xplore, 2026-11-23.*
+<details>
+<summary><b>What is in each folder</b></summary>
+<br>
 
-| Check | Outcome |
+| | |
 |---|---|
-| All jobs on real z/OS | ✅ Full job logs and a step-by-step table in [`evidence/auto-run`](evidence/auto-run/AUTO-RUN-SUMMARY.md) |
-| PAT: QA v1.0 vs V10TEST | ✅ CC 0000 |
-| Production verification | ✅ CC 0000 |
-| Emergency PAT: v1.1 vs V11PROD | ✅ CC 0000 |
-| Backout drill PAT | ✅ CC 0000 |
+| [`src/`](src) | The COBOL program and eight jobs |
+| [`data/`](data) | The accounts, and the signed-off answers |
+| [`change/`](change) | The changes, the incident and the review |
+| [`controls/`](controls) | What an auditor would ask, and the proof |
+| [`evidence/`](evidence) | Logs from the mainframe |
+| [`scheduling/`](scheduling), [`endevor/`](endevor) | How a bank would schedule and move it |
+| [`db2/`](db2) | The second opinion on the totals |
+| [`scripts/`](scripts) | The Linux version |
+| [`docs/tour/`](docs/tour) | The story, in eight stops |
 
-**What the production defect actually looked like:** with this system's COBOL settings, v1.0 did **not** abend. It accepted a blank balance as 0.00 for account 1000100010 and ended **RC 4**, with totals that still balanced ([screenshot](evidence/D5-v10-wrong-balance.png)). v1.1 rejects the record as `BALANCE NOT NUMERIC`.
+</details>
 
-**Detection lesson:** the [Ops Automation Lab](https://github.com/jamierowe15/zos-ops-automation-lab)'s message monitor classed the run as RC 4 / NOTIFY. Only the PAT comparison against a signed-off baseline exposed the data defect.
+## <a href="LAB-GUIDE.md"><img src="docs/images/ui/head-more.svg" width="38" align="center" alt=""></a> Read more
 
-**IBM Z Xplore:** VSC1 complete; Fundamentals badge in progress.
+- [The five-day guide](LAB-GUIDE.md), if you want to do it on a mainframe yourself
+- [Maple Ops Automation Lab](https://github.com/jamierowe15/zos-ops-automation-lab), which watches for messages from jobs like this one
+- [Discovery Bay Patch Lab](https://github.com/jamierowe15/discovery-bay-patch-lab), the same care applied to Linux servers
 
-<!-- ServiceNow records: to be added -->
+**Next:** enter the changes and the incident in ServiceNow, with a different person approving.
 
-## 🔗 Related labs
+[MIT](LICENSE) © 2026 Jamie Rowe. CA 7, CA 11, Endevor, Db2, IMS, z/OS and ServiceNow are trademarks of their owners.
 
-| Lab | Focus |
-|---|---|
-| [Maple Ops Automation Lab](https://github.com/jamierowe15/zos-ops-automation-lab) | REXX message monitor, auto-recovery and DR runbook on z/OS; detects this lab's production run |
-| [Fort Charles PAM Lab](https://github.com/jamierowe15/fort-charles-pam-lab) | PowerShell privileged access management lab modelled on CyberArk PAS |
-
----
-
-<div align="center">
-
-**Jamie Rowe** · [github.com/jamierowe15](https://github.com/jamierowe15) · Toronto, ON
-
-*Maple is fictional. CA 7, CA 11, Endevor, IMS and ServiceNow are trademarks of their owners; licensed products are modelled where noted.*
-
-</div>
-
-<!-- polish:roadmap -->
-## 🗺️ Roadmap
-
-- [ ] Scheduled runs on z/OS with result history
-- [ ] More automated recovery rules
-- [ ] Dashboard for job and message trends
-
-## 📄 License
-
-[MIT](LICENSE) © 2026 Jamie Rowe
-
-<!-- polish:footer:start -->
----
-
-<p align="center">Built by <a href="https://github.com/jamierowe15">Jamie Rowe</a> · <a href="https://github.com/jamierowe15?tab=repositories">More projects</a> · <a href="#readme-top">Back to top ↑</a></p>
-<!-- polish:footer:end -->
+<!-- SPDX-License-Identifier: MIT -->

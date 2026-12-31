@@ -1,5 +1,7 @@
 # CHG0002: Emergency change: MPINTCLC v1.1, add numeric edits (fix for INC0001)
 
+> Written in full, not entered in ServiceNow yet. The technical steps ran on the mainframe on 23 November 2026.
+
 Real ServiceNow number: `CHG________`  ·  Linked incident: `INC________`
 
 | Field | Value |

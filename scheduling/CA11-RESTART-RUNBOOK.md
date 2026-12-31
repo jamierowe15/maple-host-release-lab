@@ -26,8 +26,6 @@ CA 11 adds a tracking step (its RMS step, program U11RMS) to the front of produc
 6. Verify: check the step RCs and run PAT/reconciliation (`MPPATCMP`).
 7. Record the restart in the incident work notes, including the time and the person who approved it.
 
-## Lab notes (fill in on Day 3 and Day 5)
+## Try it
 
-- Why the first `MPRESTRT` on Day 3 failed:
-- What CA 11 would have done automatically:
-- Day 5 restart result:
+`scripts/release-night.sh` restarts from STEP030 after the emergency fix. It clears the two output files, reuses the sorted file, and checks the report against the signed-off answer.

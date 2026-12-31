@@ -29,11 +29,14 @@ CA 7 holds the **database of jobs** (where the JCL lives, which CPU, who owns it
 | `CANCEL` | Remove a job from the queues |
 | `RESTART` | Resubmit a failed job from the request queue, usually with CA 11 step restart |
 
-## Change-coordination angle (the part this role owns)
+## What a change coordinator has to remember
 
 A release that adds or renames a job, or changes a step or condition code, needs a **CA 7 database change in the same change record**. Forgetting it is a classic deployment failure: the new program is in PROD but the scheduler still runs the old JCL. On CHG0001 that's why the implementation plan includes "confirm the schedule and JCL member in the CA 7 job definition." In a real shop you'd also **HOLD** the stream before the window and **RELEASE** it after verification.
 
-## Lab notes (fill in on Day 3)
+## Three ways to fail
 
-- What happened when STEP050 triggered MPPATCMP:
-- Difference between a JCL error, an RC > 4 and an abend, and how CA 7 would treat each:
+| What happened | How far did it get? | What CA 7 does |
+|---|---|---|
+| JCL error | No step ran | Holds the job and its successors |
+| Return code above 4 | The step ran and said something is wrong | Holds the successors |
+| Abend, such as S0C7 | The step crashed part-way | Holds the successors, and someone is called |

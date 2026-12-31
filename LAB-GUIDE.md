@@ -1,8 +1,10 @@
+<a href="README.md"><img src="docs/images/ui/hero-guide.svg" width="100%" alt="Back to the front page"></a>
+
 # Lab Guide: Maple Host Release Lab (5 days)
 
 You'll play the **Mainframe Change Coordinator** on a fictional bank's HOST delivery team. Over five days you build a COBOL batch job, test it in a PAT stage, raise and get approval for a change, deploy it overnight, handle a production abend with an emergency change, and close everything out with audit evidence.
 
-Plan on about 3–4 hours a day. Save every piece of evidence listed in a **📸 Evidence** box into `/evidence` and log it in `controls/EVIDENCE-LOG.md`. That log is what makes this a portfolio piece and not just a tutorial you followed.
+Plan on about 3–4 hours a day. Save every piece of evidence listed in a **📸 Evidence** box into `/evidence` and log it in `controls/EVIDENCE-LOG.md`.
 
 **Notation.** `Z12345` stands for your IBM Z Xplore user ID. The JCL uses `&SYSUID`, so it fills in your ID by itself. You never need to type it into the JCL.
 
@@ -13,7 +15,7 @@ Plan on about 3–4 hours a day. Save every piece of evidence listed in a **📸
 1. Register for **IBM Z Xplore** (ibm.com/z/resources/zxplore). Approval and your user ID come by email.
 2. Install **VS Code** and the **Zowe Explorer** extension, plus **IBM Z Open Editor** for COBOL/JCL highlighting.
 3. Register at **developer.servicenow.com** and request a **Personal Developer Instance (PDI)**. Log in at least once every few days, because idle instances get reclaimed after about 10 days.
-4. Unzip this kit and double-click **`PUBLISH-TO-GITHUB.cmd`** to publish the repo to GitHub. Then check the **Actions** tab. The `cobol-build` check should go green. To learn the same thing by hand, follow **`GIT-STEP-BY-STEP.md`**.
+4. Download this repository and double-click **`PUBLISH-TO-GITHUB.cmd`** to publish your own copy to GitHub. Then check the **Actions** tab. The `cobol-build` check should go green. To learn the same thing by hand, follow **`GIT-STEP-BY-STEP.md`**.
 
 ---
 
@@ -22,7 +24,7 @@ Plan on about 3–4 hours a day. Save every piece of evidence listed in a **📸
 **Goal:** get onto z/OS, find your way around ISPF, and build the DEV/QA/PROD stage libraries.
 
 1. **Z Xplore Fundamentals.** Complete the opening challenges in order. They walk you through connecting VS Code/Zowe to the system, data sets and JCL. Finish all of Fundamentals by Day 5 to earn the badge.
-2. **Network check (the "general knowledge of network technology" line).** Before you connect, look up the host and port in your Zowe profile (`zowe.config.json`). Then:
+2. **Network check.** Before you connect, look up the host and port in your Zowe profile (`zowe.config.json`). Then:
    - In PowerShell, run `Test-NetConnection <host> -Port <port>` and screenshot the result.
    - Run **Wireshark** while Zowe connects. Filter on `tcp.port == <port>` and find the TCP handshake and the TLS Client Hello/Server Hello. Write down the TLS version.
    - Fill in the "Lab observations" table in `ops/NETWORK-TOUCHPOINTS.md`.
@@ -86,7 +88,7 @@ Plan on about 3–4 hours a day. Save every piece of evidence listed in a **📸
 1. **Set up the PDI** by following `change/SERVICENOW-PDI-SETUP.md`. You'll create the users, groups and CI. Approvals must come from a different user than the one who implements: that's segregation of duties.
 2. **Raise CHG0001 (Normal).** Copy the fields from `change/CHG0001-normal-change.md` into the change form. Attach the Day 2 PAT evidence.
 3. **Move it through the states.** New → Assess → Authorize. To approve, impersonate `cab.approver` and approve the change with a comment, then end the impersonation. Then Scheduled, with a planned window of **Saturday 01:00–03:00**. Write down the real change number ServiceNow gives you.
-4. **Implement during the window.** Do steps 4–6 at the time you scheduled. A Friday night is ideal, because overnight support is part of this job.
+4. **Implement during the window.** Do steps 4–6 at the time you scheduled. A Friday night is ideal, because that is when real releases happen.
    - Move the change to **Implement**.
    - Submit `MPPROMOT` with `FROM=QA` and `TO=PROD`.
    - **Post-implementation verification:** run `MPSTREAM` with `ENV=PROD` and `DATA=TEST`, then `MPPATCMP` with `EXPECT=V10TEST`. You need CC 0000.
@@ -119,7 +121,7 @@ Plan on about 3–4 hours a day. Save every piece of evidence listed in a **📸
    - Run `MPSTREAM` with `ENV=QA` and `DATA=TEST`, then `MPPATCMP` with `EXPECT=V10TEST`. It should pass, which proves the restore.
    - Re-promote DEV → QA to put QA back on v1.1.
 8. **Close out.** Resolve the INC. Close CHG0002. Write the PIR in `change/PIR-CHG0002.md`, then fill in `controls/SOX-CONTROL-MATRIX.md` and `controls/EVIDENCE-LOG.md`.
-9. **Read the primers.** Go through `ops/IMS-PRIMER.md` and `ops/TANDEM-PRIMER.md`, and answer the interview questions at the end of each in your own words.
+9. **Read the primers.** Go through `ops/IMS-PRIMER.md` and `ops/TANDEM-PRIMER.md`, and answer the questions at the end of each in your own words.
 10. Commit everything, tag the release as `v1.1`, and push (`GIT-STEP-BY-STEP.md`, Part C).
 
 > 📸 **Evidence:** the S0C7 job log, the HEX view of the bad record, the INC with its CHG link, the emergency approval, the QA PAT pass, the restarted production run, the backout drill, and the PIR.
@@ -128,6 +130,6 @@ Plan on about 3–4 hours a day. Save every piece of evidence listed in a **📸
 
 ## When you're done
 
-- Update the README with your real change numbers, dates and badge name. Use the resume wording in the README and only claim what you completed.
-- Earn the **Z Xplore Fundamentals badge** and add it to LinkedIn.
-- **Practise telling the Day 5 story out loud in 2 minutes: abend, incident, root cause, emergency change, restart, PIR.** That's the interview answer for this role.
+- Update the README with your real change numbers, dates and badge name. Only claim what you completed.
+- Earn the **Z Xplore Fundamentals badge**.
+- **Practise telling the Day 5 story out loud in 2 minutes: abend, incident, root cause, emergency change, restart, PIR.**

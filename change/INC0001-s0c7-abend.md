@@ -1,5 +1,7 @@
 # INC0001: MPLJ030 / MPSTREAM STEP030 abend S0C7 in PROD
 
+> **What happened in the real run (23 November 2026):** no crash. On this mainframe the program accepted the blank balance as 0.00 and ended with return code 4 ([log](../evidence/auto-run/MPSTREAM-JOB06297.txt)). The record below was written for the planned S0C7. **It has not been entered in ServiceNow yet.** Correct the symptom before you enter it.
+
 Real ServiceNow number: `INC________`  ·  Caused by Change: CHG0001 (real number: `CHG________`)
 
 | Field | Value |
