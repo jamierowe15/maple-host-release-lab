@@ -81,19 +81,18 @@ One hides the mistake, the other makes it enormous, and both report the same ret
 
 ```mermaid
 flowchart LR
-  A["Build v1.0"] --> B["Test"] --> D["Release"] --> E{"First night"}
-  E -->|9 accepted, not 8| F["Incident"] --> G["Fix v1.1"] --> H["Test again"] --> I["Release<br/>and rerun"] --> K["Review"]
-  I -.-> U["Back out,<br/>on purpose"]
+  A["Build<br/>v1.0"] --> B["Test and<br/>release"] --> E{"First<br/>night"}
+  E -->|9, not 8| F["Fix<br/>v1.1"] --> H["Test and<br/>release"] --> U["Back out<br/>on purpose"]
   classDef a fill:#9cc9f5,stroke:#3f7dc2,color:#0c2f5c
   classDef b fill:#c0b8f4,stroke:#7066c6,color:#281e66
   classDef c fill:#9ddcbd,stroke:#3f9c74,color:#0b412b
   classDef d fill:#f8b0a0,stroke:#cd6650,color:#5b1c10
   classDef e fill:#fac39b,stroke:#d57b46,color:#592709
-  class A,G a
-  class B,H,D,I c
+  class A a
+  class B,H c
   class E e
   class F d
-  class K,U b
+  class U b
 ```
 
 ## <a href="controls/EVIDENCE-LOG.md"><img src="docs/images/ui/head-honest.svg" width="38" align="center" alt=""></a> What is real, and what is not
