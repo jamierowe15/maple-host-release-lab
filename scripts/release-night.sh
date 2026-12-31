@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Jamie Rowe
 # SPDX-License-Identifier: MIT
 # The whole release story on one Linux machine: build v1.0, test it, promote it, meet a bad record in
 # production, fix it as an emergency, back it out in QA and put it back.

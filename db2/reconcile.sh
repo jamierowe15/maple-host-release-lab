@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Jamie Rowe
 # SPDX-License-Identifier: MIT
 # Run the three SQL files on a real Db2 (Community Edition, in Docker) and check that Db2 reaches
 # the same totals as the COBOL report. Needs Docker and about 4 GB of memory.

@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Jamie Rowe
 # SPDX-License-Identifier: MIT
 # Plays the whole release on every push: build, test, release, bad record, emergency fix, backout.
 name: Release night
