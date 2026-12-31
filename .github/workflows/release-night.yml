@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: MIT
+# Plays the whole release on every push: build, test, release, bad record, emergency fix, backout.
+name: Release night
+on:
+  push:
+    branches: [main, 'try/**']
+  schedule:
+    - cron: '17 6 * * 6' # Saturday, about 01:17 in Toronto: inside the change window
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  night:
+    name: Build, release, fix and back out
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install GnuCOBOL
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gnucobol4
+      - name: Play the release night
+        run: bash scripts/release-night.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: release-night
+          path: |
+            build/release-night/release-night.md
+            build/release-night/out/
+  db2:
+    name: Totals checked on real Db2
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start Db2 and compare the totals
+        run: bash db2/reconcile.sh
+  pages:
+    name: Links and scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/check_links.py
+      - run: shellcheck scripts/*.sh db2/*.sh
